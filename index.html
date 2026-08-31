@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pri Doce&ria — Bolos Artesanais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFF8F5;
+    --bg-soft: #FCEEF1;
+    --panel: #FFFFFF;
+    --pink: #F7C9D6;
+    --pink-deep: #C4536B;
+    --pink-deeper: #A83E56;
+    --wine: #43242B;
+    --wine-soft: #7A5A60;
+    --gold: #C9A24B;
+    --gold-soft: #E8D9B5;
+    --line: #EFD7DD;
+    --radius: 20px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--wine);
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  button{ font-family: inherit; }
+
+  :focus-visible{
+    outline: 2px solid var(--pink-deep);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* HEADER */
+  header.site{
+    padding: 28px 0 0;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .brand-logo{
+    height: 74px;
+    width: auto;
+    display: block;
+  }
+
+  /* HERO */
+  .hero{
+    text-align:center;
+    padding: 40px 0 32px;
+    position: relative;
+  }
+  .hero-cake{
+    width: 108px;
+    height: 108px;
+    margin: 0 auto 18px;
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-optical-sizing: auto;
+    font-size: clamp(2.1rem, 6vw, 3rem);
+    line-height: 1.08;
+    margin: 0 0 14px;
+    color: var(--wine);
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--pink-deep);
+  }
+  .hero p{
+    max-width: 480px;
+    margin: 0 auto;
+    color: var(--wine-soft);
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  .divider{
+    display:flex;
+    justify-content:center;
+    margin: 8px 0 4px;
+    opacity: 0.85;
+  }
+  .divider svg{ width: 160px; height: 18px; }
+
+  /* TABS */
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap: wrap;
+    margin: 28px 0 6px;
+  }
+  .tab{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--panel);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--wine-soft);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+  .tab svg{ width:16px; height:16px; }
+  .tab:hover{ transform: translateY(-1px); }
+  .tab[aria-pressed="true"]{
+    background: var(--wine);
+    border-color: var(--wine);
+    color: #fff;
+  }
+  .tab[aria-pressed="true"] svg{ stroke: #fff; }
+
+  .tab-hint{
+    text-align:center;
+    color: var(--wine-soft);
+    font-size: 0.85rem;
+    margin: 4px 0 30px;
+  }
+
+  /* PANEL */
+  .panel{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px clamp(18px, 5vw, 40px) 36px;
+    margin-bottom: 40px;
+  }
+
+  .panel-head{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom: 22px;
+  }
+  .panel-icon{
+    width:40px; height:40px; flex-shrink:0;
+    border-radius: 12px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .panel-icon svg{ width:22px; height:22px; }
+  .panel-title{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin: 0 0 4px;
+  }
+  .panel-desc{
+    color: var(--wine-soft);
+    font-size: 0.93rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .panel-note{
+    font-size: 0.82rem;
+    color: var(--pink-deep);
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  .section-label{
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-weight: 700;
+    color: var(--wine-soft);
+    margin: 24px 0 12px;
+  }
+  .section-label:first-of-type{ margin-top:0; }
+
+  /* MASSA */
+  .massa-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .massa-btn{
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    cursor:pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--wine);
+  }
+  .massa-btn[aria-pressed="true"]{
+    border-color: var(--pink-deep);
+    background: var(--pink);
+    color: var(--wine);
+  }
+
+  /* SABOR GRID */
+  .sabor-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .sabor-card{
+    text-align:left;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    cursor:pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--wine);
+    line-height: 1.35;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .sabor-card:hover{ border-color: var(--pink-deep); }
+  .sabor-card[aria-pressed="true"]{
+    background: var(--wine);
+    border-color: var(--wine);
+    color: #fff;
+  }
+
+  /* SIZES */
+  .size-box{
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .size-box.hidden{ display:none; }
+  .size-list{
+    display:flex;
+    flex-direction:column;
+    gap: 8px;
+  }
+  .size-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--panel);
+    cursor:pointer;
+    text-align:left;
+    transition: border-color 0.15s ease, transform 0.1s ease;
+  }
+  .size-row:hover{ border-color: var(--pink-deep); transform: translateX(2px); }
+  .size-row-left{ display:flex; flex-direction:column; gap:2px; }
+  .size-row-label{ font-weight:700; font-size: 0.94rem; }
+  .size-row-rend{ font-size: 0.78rem; color: var(--wine-soft); }
+  .size-row-price{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size: 1rem;
+    color: var(--pink-deeper);
+    white-space: nowrap;
+  }
+  .size-row-price-old{
+    font-family:'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--wine-soft);
+    text-decoration: line-through;
+    margin-right: 6px;
+  }
+  .size-row-cta{
+    font-family:'Space Mono', monospace;
+    font-size: 0.68rem;
+    text-transform:uppercase;
+    letter-spacing: 0.06em;
+    color: var(--wine-soft);
+    margin-top:1px;
+  }
+
+  .rend-note{
+    text-align:center;
+    font-size: 0.8rem;
+    color: var(--wine-soft);
+    margin: 0 0 36px;
+  }
+
+  footer{
+    text-align:center;
+    padding: 10px 0 46px;
+  }
+  footer .fdiv{ margin-bottom: 14px; }
+  footer p{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--wine);
+    margin:0;
+  }
+
+  @media (max-width: 480px){
+    .panel{ padding: 24px 16px 28px; }
+    .sabor-grid{ grid-template-columns: 1fr; }
+    .delivery-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ADDONS */
+  .addon-group{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .addon-btn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .addon-btn:hover{ border-color: var(--pink-deep); }
+  .addon-btn[aria-pressed="true"]{
+    border-color: var(--pink-deep);
+    background: var(--pink);
+  }
+  .addon-text{ display:flex; flex-direction:column; gap:2px; }
+  .addon-label{ font-weight:700; font-size: 0.9rem; color: var(--wine); }
+  .addon-sub{ font-size: 0.78rem; color: var(--wine-soft); }
+  .addon-price{
+    font-family: 'Space Mono', monospace;
+    font-weight:700;
+    font-size: 0.85rem;
+    color: var(--pink-deeper);
+    white-space: nowrap;
+  }
+
+  /* COUPON */
+  .coupon-box{
+    margin-top: 22px;
+  }
+  .coupon-box.hidden{ display:none; }
+  .coupon-form{
+    display:flex;
+    gap:8px;
+  }
+  .coupon-input{
+    flex:1;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--wine);
+    text-transform: uppercase;
+  }
+  .coupon-input:disabled{
+    color: var(--pink-deeper);
+    font-weight: 700;
+    opacity: 0.85;
+  }
+  .coupon-btn{
+    padding: 0 18px;
+    border-radius: 10px;
+    border: none;
+    background: var(--wine);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .coupon-btn:disabled{
+    background: var(--pink-deeper);
+    cursor: default;
+  }
+  .coupon-msg{
+    font-size: 0.82rem;
+    margin: 8px 0 0;
+    font-weight: 600;
+  }
+  .coupon-msg.success{ color: #3F7D4E; }
+  .coupon-msg.error{ color: var(--pink-deeper); }
+
+  /* DELIVERY */
+  .delivery-box{
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .delivery-box.hidden{ display:none; }
+  .delivery-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .delivery-field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .delivery-field.full{ grid-column: 1 / -1; }
+  .delivery-field label{
+    font-size: 0.8rem;
+    font-weight:700;
+    color: var(--wine);
+  }
+  .delivery-field select,
+  .delivery-field input[type="date"],
+  .delivery-field input[type="time"],
+  .delivery-field input[type="text"]{
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    color: var(--wine);
+  }
+  .delivery-fee{
+    font-size: 0.8rem;
+    color: var(--wine-soft);
+    margin: 2px 0 0;
+  }
+  .delivery-fee strong{ color: var(--pink-deeper); }
+  .topper-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    cursor: pointer;
+    margin-top: 14px;
+  }
+  .topper-row[aria-pressed="true"]{
+    border-color: var(--pink-deep);
+    background: var(--pink);
+  }
+  .topper-text{ display:flex; flex-direction:column; gap:2px; }
+  .topper-label{ font-weight:700; font-size: 0.9rem; color: var(--wine); }
+  .topper-sub{ font-size: 0.78rem; color: var(--wine-soft); }
+  .topper-price{
+    font-family: 'Space Mono', monospace;
+    font-weight:700;
+    font-size: 0.85rem;
+    color: var(--pink-deeper);
+    white-space: nowrap;
+  }
+  .decor-note{
+    font-size: 0.82rem;
+    color: var(--wine-soft);
+    margin: 14px 0 0;
+    line-height: 1.5;
+  }
+  .fruit-note{
+    font-size: 0.82rem;
+    color: var(--pink-deeper);
+    font-weight: 600;
+    margin: 10px 0 0;
+    line-height: 1.5;
+    display:none;
+  }
+  .fruit-note.show{ display:block; }
+  .send-order-btn{
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px 16px;
+    border-radius: 12px;
+    border: none;
+    background: var(--wine);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .send-order-btn:disabled{
+    background: var(--line);
+    color: var(--wine-soft);
+    cursor: default;
+  }
+  .send-order-hint{
+    font-size: 0.78rem;
+    color: var(--pink-deeper);
+    margin: 8px 0 0;
+    text-align:center;
+    display:none;
+  }
+  .send-order-hint.show{ display:block; }
+
+  /* SIZE GUIDE */
+  .sizeguide-section{
+    padding: 6px 0 4px;
+    text-align: center;
+  }
+  .sizeguide-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 1.5rem;
+    margin: 4px 0 6px;
+    color: var(--wine);
+  }
+  .sizeguide-sub{
+    color: var(--wine-soft);
+    font-size: 0.9rem;
+    margin: 0 0 20px;
+  }
+  .sizeguide-row{
+    display:flex;
+    justify-content:center;
+    margin-bottom: 8px;
+  }
+  .sizeguide-row svg{
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+  }
+  .sizeguide-label-row{
+    font-size: 0.76rem;
+    color: var(--wine-soft);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 32px;
+  }
+
+  /* GALLERY */
+  .gallery-section{
+    padding: 6px 0 8px;
+  }
+  .gallery-title{
+    text-align:center;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 1.5rem;
+    margin: 4px 0 6px;
+    color: var(--wine);
+  }
+  .gallery-sub{
+    text-align:center;
+    color: var(--wine-soft);
+    font-size: 0.9rem;
+    margin: 0 0 22px;
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .gallery-grid img{
+    width:100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    display:block;
+  }
+  @media (max-width: 640px){
+    .gallery-grid{ grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid img{ height: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAEvCAYAAACZqb84AAEAAElEQVR42uy9d3xdx3Un/j1n5r6CDpJgLyKpQomyZJt0k4sAxz1ObG9MJM5vs9nd7NpJNpviJE4PwJTdZFOcntjZJE52k00Al9hyj23Alm0Vk6qk2C[...]" alt="Pri Doce&ria logo" class="brand-logo">
+    </div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <svg class="hero-cake" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 100V70C20 66.6863 22.6863 64 26 64H94C97.3137 64 100 66.6863 100 70V100" stroke="var(--pink-deep)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M14 100H106" stroke="var(--wine)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M28 64V44C28 40.6863 30.6863 38 34 38H86C89.3137 38 92 40.6863 92 44V64" stroke="var(--wine)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M20 78C24 76 28 80 32 78C36 76 40 80 44 78C48 76 52 80 56 78C60 76 64 80 68 78C72 76 76 80 80 78C84 76 88 80 92 78C96 76 100 80 100 78" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M60 38V22" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M60 22C61.8 20.4 61.8 18.6 60 17C58.2 18.6 58.2 20.4 60 22Z" fill="var(--gold)"/>
+  </svg>
+  <h1>Bolos artesanais<br>com <em>sabor e carinho</em><br>em cada fatia</h1>
+  <p>Massas macias, recheios cremosos e combinações pensadas para transformar qualquer ocasião. Escolha a categoria, o sabor e o tamanho — o pedido segue direto para o nosso WhatsApp.</p>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <svg viewBox="0 0 160 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 9C15 2 25 16 38 9C51 2 61 16 74 9C87 2 97 16 110 9C123 2 133 16 146 9C150 7 154 8 158 9" stroke="var(--pink-deep)" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<section class="sizeguide-section wrap">
+  <p class="sizeguide-title">Guia de tamanhos</p>
+  <p class="sizeguide-sub">Proporção real entre os formatos, para ajudar a visualizar antes de escolher.</p>
+
+  <div class="sizeguide-row">
+    <svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparação de tamanhos redondos e retangulares">
+      <circle cx="52" cy="148" r="32" style="fill:var(--pink); stroke:var(--wine); stroke-width:1.6"/>
+      <circle cx="144" cy="140" r="40" style="fill:var(--pink); stroke:var(--wine); stroke-width:1.6"/>
+      <rect x="204" y="84" width="64" height="96" rx="6" style="fill:var(--gold-soft); stroke:var(--wine); stroke-width:1.6"/>
+      <rect x="288" y="62" width="80" height="118" rx="6" style="fill:var(--gold-soft); stroke:var(--wine); stroke-width:1.6"/>
+      <rect x="388" y="36" width="96" height="144" rx="6" style="fill:var(--gold-soft); stroke:var(--wine); stroke-width:1.6"/>
+      <line x1="10" y1="180" x2="504" y2="180" style="stroke:var(--line); stroke-width:1"/>
+      <text x="52" y="201" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:11px; font-weight:700; fill:var(--wine)">20 cm</text>
+      <text x="52" y="214" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:10px; fill:var(--wine-soft)">15 fatias</text>
+      <text x="144" y="201" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:11px; font-weight:700; fill:var(--wine)">25 cm</text>
+      <text x="144" y="214" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:10px; fill:var(--wine-soft)">22 fatias</text>
+      <text x="236" y="201" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:11px; font-weight:700; fill:var(--wine)">20×30 cm</text>
+      <text x="236" y="214" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:10px; fill:var(--wine-soft)">24 fatias</text>
+      <text x="328" y="201" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:11px; font-weight:700; fill:var(--wine)">25×37 cm</text>
+      <text x="328" y="214" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:10px; fill:var(--wine-soft)">48 fatias</text>
+      <text x="436" y="201" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:11px; font-weight:700; fill:var(--wine)">30×45 cm</text>
+      <text x="436" y="214" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:10px; fill:var(--wine-soft)">60 fatias</text>
+    </svg>
+  </div>
+  <p class="sizeguide-label-row">Redondos e retangulares — tradicionais e especiais</p>
+
+  <div class="sizeguide-row">
+    <svg viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparação de tamanhos premium">
+      <rect x="20" y="46" width="64" height="64" rx="6" style="fill:var(--wine); opacity:0.14; stroke:var(--wine); stroke-width:1.6"/>
+      <rect x="104" y="14" width="96" height="96" rx="6" style="fill:var(--wine); opacity:0.14; stroke:var(--wine); stroke-width:1.6"/>
+      <line x1="10" y1="110" x2="210" y2="110" style="stroke:var(--line); stroke-width:1"/>
+      <text x="52" y="131" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:11px; font-weight:700; fill:var(--wine)">20×20 cm</text>
+      <text x="52" y="144" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:10px; fill:var(--wine-soft)">15 fatias</text>
+      <text x="152" y="131" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:11px; font-weight:700; fill:var(--wine)">30×30 cm</text>
+      <text x="152" y="144" text-anchor="middle" style="font-family:'Manrope',sans-serif; font-size:10px; fill:var(--wine-soft)">30 fatias</text>
+    </svg>
+  </div>
+  <p class="sizeguide-label-row">Premium — Pudim, Cacau 100% e Red Velvet</p>
+</section>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="Categorias de bolo" id="tabs"></div>
+  <p class="tab-hint">Escolha a categoria e o sabor · se tiver cupom, aplique · depois é só escolher o tamanho para enviar o pedido pelo WhatsApp</p>
+  <p class="tab-hint">🎂 Bolos de andar: <a href="https://wa.me/5511999220215" target="_blank" rel="noopener" style="color:var(--pink-deeper); font-weight:700;">fale diretamente pelo WhatsApp</a> para orçamento.</p>
+
+  <section class="panel" id="panel"></section>
+
+  <p class="rend-note">Os rendimentos são aproximados e podem variar de acordo com o tamanho das fatias.</p>
+</main>
+
+<section class="gallery-section wrap">
+  <p class="gallery-title">Um gostinho do que já saiu daqui</p>
+  <p class="gallery-sub">Cada bolo é feito e decorado à mão, sob medida para a ocasião.</p>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<footer>
+  <div class="fdiv" aria-hidden="true">
+    <svg viewBox="0 0 160 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto;display:block;">
+      <path d="M2 9C15 16 25 2 38 9C51 16 61 2 74 9C87 16 97 2 110 9C123 16 133 2 146 9C150 11 154 10 158 9" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <p>Pri Doce&ria — sabor e carinho em cada mordida.</p>
+  <p style="margin-top:10px;"><a href="https://www.instagram.com/pridoce_ria?igsi=MXZpZnRlNmZiZW52bw==" target="_blank" rel="noopener" style="color:var(--pink-deeper); font-weight:700; text-decoration:none;">🎂 @pridoce_ria no Instagram</a></p>
+</footer>
+
+<script>
+(function(){
+  const GALLERY_IMAGES = {"bows": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIB[...]"};
+  
+  // Placeholder for data and functionality
+  console.log('Site carregado com sucesso!');
+})();
+</script>
+</body>
+</html>
